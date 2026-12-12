@@ -38,6 +38,41 @@ export const portfolioProjects: PortfolioProject[] = [
     tier: 'essential',
   },
   {
+    title: 'AM Medical',
+    description:
+      'An Angular demo for comparing medical equipment in Arabic and English. The admin uses mock data.',
+    features: [
+      'Arabic and English language switching with RTL and LTR layouts',
+      'Product catalog with category and brand filters',
+      'Product details and side-by-side comparison',
+      'Company, events, and articles pages',
+      'Admin interface backed by mock repositories',
+    ],
+    tech: ['Angular', 'TypeScript', 'Tailwind CSS', 'Angular Signals'],
+    why: 'Shows how a single component system can support two languages and reading directions while keeping a technical catalog easy to browse and compare.',
+    liveUrl: 'https://am-medical.vercel.app/',
+    githubUrl: 'https://github.com/ibmael/AM-Medical',
+    cover: '/assets/am-medical.webp',
+    tier: 'standout',
+  },
+  {
+    title: 'Salla Storefront & Admin',
+    description:
+      'An Angular storefront and admin dashboard with mock data and a simulated checkout.',
+    features: [
+      'Product browsing with search and category filters',
+      'Wishlist, cart, and simulated checkout',
+      'Separate storefront and admin layouts',
+      'Repository interfaces that separate UI from the mock data layer',
+    ],
+    tech: ['Angular', 'TypeScript', 'Tailwind CSS', 'Angular Signals'],
+    why: 'Shows two distinct user experiences in one Angular app, with shared components and state across the storefront and admin dashboard.',
+    liveUrl: 'https://sallafive.vercel.app/',
+    githubUrl: 'https://github.com/ibmael/salla-family-ecommerce',
+    cover: '/assets/salla.webp',
+    tier: 'standout',
+  },
+  {
     title: '3dsa',
     description:
       'Professional photography portfolio and blog platform with curated articles, artist showcases, and community engagement features. Built with modern Angular architecture featuring lazy-loaded components and responsive design.',
