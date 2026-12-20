@@ -1,4 +1,5 @@
 import { SocialLink } from '../models/social.model';
+import { profile } from './profile.data';
 
 export const socialLinks: SocialLink[] = [
   {
@@ -24,6 +25,22 @@ export const socialLinks: SocialLink[] = [
     url: 'mailto:ibrahimmahmoudelghandour@gmail.com',
     icon: 'lucideMail',
     external: false,
+  },
+  {
+    id: 'phone',
+    label: 'Phone',
+    displayLabel: profile.phone,
+    url: profile.phoneUrl,
+    icon: 'lucidePhone',
+    external: false,
+  },
+  {
+    id: 'whatsapp',
+    label: 'WhatsApp',
+    displayLabel: 'whatsapp:me',
+    url: profile.whatsappUrl,
+    icon: 'bootstrapWhatsapp',
+    external: true,
   },
   {
     id: 'resume',

@@ -6,7 +6,6 @@ import {
 } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
 import { ScrollRevealComponent } from '../../../../shared/components/scroll-reveal/scroll-reveal.component';
-import { DecryptTextDirective } from '../../../../shared/directives/decrypt-text.directive';
 
 // ── Types ────────────────────────────────────────────────────
 
@@ -84,7 +83,7 @@ function sumContributions(contributions: ContributionDay[]): number {
 @Component({
   selector: 'app-github-contributions',
   standalone: true,
-  imports: [ScrollRevealComponent, DecryptTextDirective, NgIcon],
+  imports: [ScrollRevealComponent, NgIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './github-contributions.component.html',
   styleUrl: './github-contributions.component.css',

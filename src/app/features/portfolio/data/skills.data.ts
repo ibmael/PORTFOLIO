@@ -2,40 +2,27 @@ import { SkillGroup } from '../models/skill.model';
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: 'Core Frontend',
-    items: ['HTML5 (Semantic)', 'CSS3 (Flexbox, Grid)', 'JavaScript (ES6+)', 'TypeScript'],
+    category: 'Angular',
+    items: ['Angular 22', 'Signals', 'RxJS', 'NgRx & Signal Store', 'Standalone components', 'Guards & interceptors', 'Reactive Forms', 'SSR', 'Nx monorepo', 'PrimeNG'],
   },
   {
-    category: 'Frameworks',
-    items: ['Angular', 'RxJS', 'React', 'Next.js', 'React Native', 'Flutter'],
+    category: 'React',
+    items: ['React 19', 'Next.js', 'Redux Toolkit', 'React Router', 'React Hook Form'],
   },
   {
-    category: 'State & Data',
-    items: [
-      'Redux Toolkit',
-      'Context API',
-      'Services (Dependency Injection)',
-      'Axios',
-      'Angular Signals',
-      'HttpClient',
-      'Observables',
-    ],
+    category: 'Mobile',
+    items: ['React Native', 'Expo', 'Flutter', 'Bloc'],
   },
   {
-    category: 'UI & Styling',
-    items: ['Tailwind CSS', 'Bootstrap', 'Responsive Design', 'Accessibility (a11y)'],
+    category: 'Languages',
+    items: ['TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3'],
   },
   {
-    category: 'Tools',
-    items: ['Git & GitHub', 'Vite', 'Postman', 'Figma', 'Jira'],
+    category: 'UI',
+    items: ['Tailwind CSS', 'Responsive design', 'RTL & LTR layouts', 'Accessibility'],
   },
   {
-    category: 'Practices',
-    items: [
-      'Component Architecture',
-      'Performance Optimization',
-      'Clean Code',
-      'Scalable Structure',
-    ],
+    category: 'Testing & tools',
+    items: ['Vitest', 'Git & GitHub', 'GitHub Actions', 'Figma', 'Postman'],
   },
 ];

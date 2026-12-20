@@ -14,29 +14,29 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 :root {
-  /* ── Palette (dark-first — matrix green) ── */
-  --hue-primary:  142;
-  --sat-primary:  70%;
-  --lit-primary:  50%;   /* dark mode lightness */
+  /* ── Palette (dark-first — warm charcoal + sand) ── */
+  --hue-primary:  38;
+  --sat-primary:  45%;
+  --lit-primary:  68%;   /* dark mode lightness */
 
   --primary-h:    var(--hue-primary);
   --primary-s:    var(--sat-primary);
   --primary-l:    var(--lit-primary);
 
   /* Semantic tokens — dark mode defaults */
-  --background:          220 20% 4%;
-  --foreground:          60 10% 90%;
-  --card:                220 18% 8%;
-  --card-foreground:     60 10% 90%;
-  --secondary:           220 16% 14%;
-  --secondary-foreground:60 10% 80%;
-  --muted:               220 14% 12%;
-  --muted-foreground:    220 10% 50%;
-  --border:              220 14% 16%;
+  --background:          36 12% 8%;
+  --foreground:          40 33% 92%;
+  --card:                36 10% 12%;
+  --card-foreground:     40 33% 92%;
+  --secondary:           36 9% 17%;
+  --secondary-foreground:38 20% 82%;
+  --muted:               36 9% 14%;
+  --muted-foreground:    36 12% 66%;
+  --border:              36 9% 22%;
   --primary:             var(--hue-primary) var(--sat-primary) var(--lit-primary);
-  --primary-foreground:  220 20% 4%;
+  --primary-foreground:  36 20% 10%;
   --accent:              var(--hue-primary) var(--sat-primary) var(--lit-primary);
-  --accent-foreground:   220 20% 4%;
+  --accent-foreground:   36 20% 10%;
   --ring:                var(--hue-primary) var(--sat-primary) var(--lit-primary);
 
   /* ── Raw color helpers for non-Tailwind CSS ── */
@@ -52,16 +52,19 @@
 
 /* Light mode overrides */
 .dark\:light, :root:not(.dark) {
-  --lit-primary:          38%;
-  --background:           60 10% 97%;
-  --foreground:           220 20% 10%;
-  --card:                 60 10% 94%;
-  --card-foreground:      220 20% 10%;
-  --secondary:            220 10% 90%;
-  --secondary-foreground: 220 16% 30%;
-  --muted:                220 10% 92%;
-  --muted-foreground:     220 10% 40%;
-  --border:               220 10% 86%;
+  --sat-primary:          45%;
+  --lit-primary:          33%;
+  --background:           40 40% 96%;
+  --foreground:           30 15% 13%;
+  --card:                 40 50% 99%;
+  --card-foreground:      30 15% 13%;
+  --secondary:            38 30% 91%;
+  --secondary-foreground: 30 14% 27%;
+  --muted:                38 30% 93%;
+  --muted-foreground:     32 10% 37%;
+  --border:               36 22% 84%;
+  --primary-foreground:   40 50% 98%;
+  --accent-foreground:    40 50% 98%;
 }
 
 @theme inline {
@@ -75,6 +78,13 @@
   --color-secondary-fg:    hsl(var(--secondary-foreground));
   --color-muted:           hsl(var(--muted));
   --color-muted-fg:        hsl(var(--muted-foreground));
+  /* Long names, as the templates use them (text-muted-foreground, etc.) */
+  --color-primary-foreground:   hsl(var(--primary-foreground));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted-foreground:     hsl(var(--muted-foreground));
+  --color-card-foreground:      hsl(var(--card-foreground));
+  --color-accent:               hsl(var(--accent));
+  --color-ring:                 hsl(var(--ring));
   --color-border:          hsl(var(--border));
   --font-sans:             'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono:             'JetBrains Mono', ui-monospace, monospace;
@@ -89,47 +99,51 @@
    BASE RESET
    ───────────────────────────────────────────────────────────────────────────── */
 
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  scroll-behavior: smooth;
-  scroll-padding-top: 3.75rem;
-  overflow-x: hidden;
-  width: 100%;
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-}
+/* Base rules sit in the base layer so Tailwind utilities (text-primary, etc.) can override them.
+   Unlayered rules beat every layer in Tailwind 4, which made `a { color: inherit }` win over link colours. */
+@layer base {
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 3.75rem;
+    overflow-x: hidden;
+    width: 100%;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'JetBrains Mono', monospace;
-}
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
 
-code, pre, .font-mono, [class*="font-mono"] {
-  font-family: 'JetBrains Mono', monospace;
-}
+  code, pre, .font-mono, [class*="font-mono"] {
+    font-family: 'JetBrains Mono', monospace;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
 
-button,
-[role='button'] {
-  cursor: pointer;
-}
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--clr-primary);
-  outline-offset: 2px;
-}
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--clr-primary);
+    outline-offset: 2px;
+  }
 
-*::selection {
-  background: hsl(var(--primary) / 0.3);
-  color: hsl(var(--foreground));
+  *::selection {
+    background: hsl(var(--primary) / 0.3);
+    color: hsl(var(--foreground));
+  }
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────

@@ -36,7 +36,7 @@ export class ScrollSpyService {
       },
     );
 
-    const sectionIds = ['home', 'skills', 'projects', 'about', 'experience', 'contact'];
+    const sectionIds = ['home', 'projects', 'skills', 'experience', 'about', 'contact'];
     sectionIds.forEach((id) => {
       const el = document.getElementById(id);
       if (el) {

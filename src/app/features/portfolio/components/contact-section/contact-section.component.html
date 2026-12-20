@@ -5,13 +5,17 @@
   <div class="mx-auto max-w-2xl px-6 md:px-8">
     <app-scroll-reveal>
       <p class="font-mono text-xs tracking-wider text-primary mb-2" appDecryptText>// contact</p>
-      <h2 class="text-3xl md:text-4xl font-bold font-mono tracking-tight text-foreground mb-4">
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
         Let's Connect
       </h2>
       <p class="mx-auto mb-10 max-w-md font-sans text-sm leading-relaxed text-muted-foreground sm:text-base">
-        I'm actively looking for front-end roles. Whether you have an opportunity or just want to
-        chat about code — reach out!
+        I'm based in Riyadh and authorized to work in Saudi Arabia. Looking for a frontend role —
+        call or WhatsApp me on +966 56 983 2243, message me on LinkedIn, or send an email.
       </p>
+    </app-scroll-reveal>
+
+    <app-scroll-reveal [delay]="0.1">
+      <app-linkedin-card class="mb-10 block" />
     </app-scroll-reveal>
 
     <app-scroll-reveal [delay]="0.15">
@@ -55,7 +59,7 @@
             [target]="social.external ? '_blank' : null"
             [rel]="social.external ? 'noopener noreferrer' : null"
             [attr.download]="social.download ? '' : null"
-            class="social-inline-link"
+            class="social-inline-link min-h-11"
           >
             <ng-icon [name]="social.icon" size="1.1rem" class="shrink-0" />
             <span>{{ social.label }}</span>

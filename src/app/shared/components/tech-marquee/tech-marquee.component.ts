@@ -4,19 +4,20 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 const TECH_ITEMS = [
   'Angular',
   'TypeScript',
-  'React',
-  'React Native',
-  'Flutter',
-  'Tailwind CSS',
   'RxJS',
   'Angular Signals',
+  'Tailwind CSS',
+  'RTL & i18n',
+  'Accessibility',
+  'Vitest',
+  'React',
+  'Next.js',
   'Redux Toolkit',
+  'React Native',
+  'Flutter',
   'REST APIs',
   'Git & GitHub',
   'Figma',
-  'Vite',
-  'Next.js',
-  'Accessibility',
 ];
 
 /**

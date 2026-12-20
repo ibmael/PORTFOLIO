@@ -6,54 +6,67 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       <!-- Left: content -->
       <div class="lg:col-span-7 flex flex-col items-start gap-6 lg:gap-8">
-        <div>
+        <div class="flex items-center gap-4">
+          <img
+            src="/avatar.jpeg"
+            alt="Ibrahim Mahmoud"
+            width="56"
+            height="56"
+            fetchpriority="high"
+            class="h-14 w-14 rounded-full border-2 border-primary/40 object-cover"
+          />
           <app-availability-badge />
         </div>
 
         <div class="space-y-4">
-          <p class="font-mono text-xs tracking-wider text-primary">// hello world</p>
-
           <h1
-            class="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter leading-[0.95] font-mono text-foreground"
+            class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.02] text-foreground"
           >
-            Ibrahim Mahmoud<span class="text-primary animate-pulse">_</span>
+            Ibrahim Mahmoud
           </h1>
 
           <div class="flex items-center gap-4 pt-1">
             <div class="h-px w-12 bg-primary/50"></div>
-            <div class="min-h-[1.5rem]">
-              <app-typewriter
-                [texts]="heroTitles"
-                class="font-mono text-sm sm:text-base text-primary/90 uppercase tracking-widest"
-              />
-            </div>
+            <p class="text-lg sm:text-xl font-semibold text-primary">
+              Frontend Developer · Angular &amp; React
+            </p>
           </div>
+
+          <p class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 font-mono text-xs sm:text-sm">
+            <span class="inline-flex items-center gap-1.5 text-foreground">
+              <ng-icon name="lucideMapPin" size="1rem" class="text-primary" aria-hidden="true" />
+              {{ profile.location }}
+            </span>
+            <span
+              class="inline-flex items-center gap-1.5 rounded border border-primary/40 bg-primary/10 px-2 py-0.5 text-primary"
+            >
+              <ng-icon name="lucideBadgeCheck" size="1rem" aria-hidden="true" />
+              {{ profile.workAuthorization }}
+            </span>
+          </p>
         </div>
 
         <p
           class="max-w-xl text-base leading-relaxed text-muted-foreground border-l-2 border-primary/30 pl-4"
         >
-          I build accessible, performant, and beautiful web interfaces with Angular and TypeScript.
-          Currently seeking my first role — here's what I can do.
+          I build web apps with Angular, React and Next.js, and mobile apps with React Native and Flutter, in Arabic
+          and English with real right-to-left layouts. Looking for my first frontend role.
         </p>
 
         <!-- Action CTAs -->
         <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
-          <!-- Brutalist primary CTA -->
+          <!-- Primary CTA -->
           <a
             href="#projects"
-            class="group relative inline-flex items-center gap-2 bg-primary text-primary-foreground font-mono text-sm font-bold px-7 py-3 uppercase tracking-tight transition-all duration-300 hover:-translate-y-0.5 hover:bg-foreground hover:text-background"
+            class="group relative inline-flex items-center gap-2 bg-primary text-primary-foreground text-sm font-semibold px-7 py-3 rounded-md transition-all duration-300 shadow-lg shadow-primary/20 hover:-translate-y-0.5 hover:bg-primary/90"
           >
             <span class="relative">View Projects</span>
             <span class="relative transition-transform group-hover:translate-y-0.5">↓</span>
-            <span
-              class="absolute inset-0 border border-primary translate-x-1 translate-y-1 -z-10 transition-transform group-hover:translate-x-1.5 group-hover:translate-y-1.5"
-            ></span>
           </a>
 
           <a
             href="#contact"
-            class="font-mono text-sm text-muted-foreground hover:text-primary transition-colors border-b border-border pb-0.5"
+            class="inline-flex min-h-11 items-center font-mono text-sm text-muted-foreground underline decoration-border underline-offset-4 hover:text-primary transition-colors"
           >
             Contact Me
           </a>
@@ -61,7 +74,7 @@
           <a
             href="/IbrahimElghandourCV.pdf"
             download
-            class="inline-flex items-center gap-2 font-mono text-sm text-muted-foreground hover:text-primary transition-colors"
+            class="inline-flex min-h-11 items-center gap-2 font-mono text-sm text-muted-foreground hover:text-primary transition-colors"
           >
             <ng-icon name="lucideFileText" size="1rem" />
             Resume.pdf
@@ -76,7 +89,7 @@
               [target]="social.external ? '_blank' : null"
               [rel]="social.external ? 'noopener noreferrer' : null"
               [attr.download]="social.download ? '' : null"
-              class="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
+              class="inline-flex min-h-11 items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-colors"
               [attr.aria-label]="social.label"
             >
               <ng-icon [name]="social.icon" size="1.1rem" />
@@ -86,60 +99,59 @@
         </div>
       </div>
 
-      <!-- Right: terminal-framed portrait -->
-      <div class="lg:col-span-5 relative group w-full max-w-sm mx-auto lg:max-w-none">
+      <!-- Right: preview of the two strongest projects -->
+      <a
+        href="#projects"
+        class="group relative lg:col-span-5 block w-full max-w-md mx-auto lg:max-w-none pb-10 pl-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 rounded-lg"
+        aria-label="See featured projects: Teacher Assistant and Feloos"
+      >
         <div
-          class="absolute -inset-4 rounded-xl bg-primary/10 blur-3xl opacity-20 group-hover:opacity-40 transition-opacity pointer-events-none"
+          class="absolute inset-0 rounded-xl bg-primary/10 blur-3xl opacity-20 group-hover:opacity-40 transition-opacity pointer-events-none"
+          aria-hidden="true"
         ></div>
 
-        <div
-          class="relative bg-card border border-border rounded-lg overflow-hidden shadow-2xl transition-transform duration-500 group-hover:scale-[1.01]"
+        <!-- Web app in a browser frame -->
+        <figure
+          class="relative m-0 overflow-hidden rounded-lg border border-border bg-card shadow-2xl transition-transform duration-500 group-hover:-translate-y-1"
         >
-          <div class="flex items-center justify-between px-4 py-3 bg-secondary/60 border-b border-border">
-            <div class="flex gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-red-500/70"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-amber-500/70"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/70"></span>
-            </div>
-            <span class="font-mono text-[10px] text-muted-foreground uppercase tracking-widest">
-              ~/ibrahim.jpeg
-            </span>
+          <div class="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
+            <span class="h-2 w-2 rounded-full bg-red-500/70"></span>
+            <span class="h-2 w-2 rounded-full bg-amber-500/70"></span>
+            <span class="h-2 w-2 rounded-full bg-emerald-500/70"></span>
           </div>
+          <img
+            src="/assets/teachmate.webp"
+            alt="Teacher Assistant dashboard in Arabic"
+            width="1440"
+            height="1100"
+            class="aspect-[4/3] w-full object-cover object-top"
+          />
+          <figcaption
+            class="absolute bottom-2 right-2 rounded bg-background/90 px-2 py-1 font-mono text-[11px] text-foreground"
+          >
+            Teacher Assistant · Angular
+          </figcaption>
+        </figure>
 
-          <div class="relative aspect-[4/5] max-h-[380px] lg:max-h-none bg-muted overflow-hidden">
-            <img
-              src="/IbrahimElghandour.jpeg"
-              alt="Ibrahim Mahmoud, Front-End Developer"
-              width="400"
-              height="500"
-              fetchpriority="high"
-              class="w-full h-full object-cover object-[center_24%] grayscale contrast-[1.05] hover:grayscale-0 transition-all duration-700"
-            />
-
-            <!-- Scanline overlay -->
-            <div
-              class="absolute inset-0 pointer-events-none opacity-[0.08]"
-              style="background-image: linear-gradient(rgba(0,0,0,0) 50%, rgba(0,0,0,0.25) 50%), linear-gradient(90deg, rgba(255,0,0,0.02), rgba(0,255,0,0.01), rgba(0,0,255,0.02)); background-size: 100% 3px, 4px 100%;"
-            ></div>
-
-            <!-- Metadata overlay -->
-            <div
-              class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex justify-between items-end font-mono text-[9px] text-zinc-300"
-            >
-              <div class="leading-relaxed">
-                ISO 400 <br /> F/2.8 <br /> 1/125s
-              </div>
-              <div class="text-primary font-bold animate-pulse tracking-wider">[LIVE_FEED]</div>
-            </div>
-          </div>
-        </div>
-
-        <div
-          class="absolute -bottom-6 -left-2 font-mono text-[10px] text-muted-foreground/60 select-none hidden md:block"
+        <!-- Mobile app in a phone frame -->
+        <figure
+          class="absolute bottom-0 left-0 m-0 w-[30%] overflow-hidden rounded-2xl border-4 border-secondary bg-card shadow-2xl transition-transform duration-500 group-hover:translate-y-1"
         >
-          Cairo, Egypt
-        </div>
-      </div>
+          <img
+            src="/assets/feloos-home.png"
+            alt="Feloos budget app home screen in Arabic"
+            width="390"
+            height="845"
+            class="block w-full"
+          />
+        </figure>
+        <span
+          class="absolute -bottom-1 left-[32%] font-mono text-[11px] text-muted-foreground"
+          aria-hidden="true"
+        >
+          Feloos · React Native
+        </span>
+      </a>
     </div>
   </div>
 

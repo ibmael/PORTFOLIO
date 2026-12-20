@@ -13,17 +13,21 @@ interface AccentTheme {
   name: string;
   hue: number;
   label: string;
+  /** Saturation and lightness per mode, tuned so text in the accent passes WCAG AA. */
+  dark: { s: number; l: number };
+  light: { s: number; l: number };
 }
 
 const THEMES: AccentTheme[] = [
-  { name: 'matrix',   hue: 142, label: 'Matrix Green' },
-  { name: 'cyan',     hue: 190, label: 'Terminal Cyan' },
-  { name: 'violet',   hue: 265, label: 'Neon Violet' },
-  { name: 'amber',    hue:  35, label: 'Amber CRT' },
-  { name: 'magenta',  hue: 320, label: 'Hot Magenta' },
+  { name: 'sand',  hue: 38,  label: 'Sand',  dark: { s: 45, l: 68 }, light: { s: 45, l: 33 } },
+  { name: 'clay',  hue: 18,  label: 'Clay',  dark: { s: 40, l: 68 }, light: { s: 40, l: 38 } },
+  { name: 'slate', hue: 212, label: 'Slate', dark: { s: 30, l: 72 }, light: { s: 30, l: 38 } },
+  { name: 'plum',  hue: 330, label: 'Plum',  dark: { s: 25, l: 74 }, light: { s: 25, l: 38 } },
 ];
 
-const STORAGE_KEY = 'accent-hue';
+const DEFAULT_HUE = 38;
+// New key so visitors who picked the old neon colours get the new default.
+const STORAGE_KEY = 'accent-hue-v2';
 
 /**
  * Live accent colour picker — stored in localStorage, applied to :root CSS vars.
@@ -63,7 +67,7 @@ const STORAGE_KEY = 'accent-hue';
             >
               <span
                 class="picker-swatch"
-                [style.background]="'hsl(' + theme.hue + ' 70% 50%)'"
+                [style.background]="'hsl(' + theme.hue + ' ' + theme.dark.s + '% ' + theme.dark.l + '%)'"
               ></span>
               <span class="picker-item-label">{{ theme.label }}</span>
               @if (currentHue() === theme.hue) {
@@ -177,7 +181,7 @@ export class AccentPickerComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     if (typeof window === 'undefined') return;
 
-    let hue = 142;
+    let hue = DEFAULT_HUE;
     try {
       const stored = window.localStorage?.getItem(STORAGE_KEY);
       if (stored) hue = Number(stored);
@@ -224,8 +228,9 @@ export class AccentPickerComponent implements OnInit, OnDestroy {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
     const isDark = root.classList.contains('dark');
-    const lit = isDark ? 50 : 38;
-    const val = `${hue} 70% ${lit}%`;
+    const theme = THEMES.find((t) => t.hue === hue) ?? THEMES[0];
+    const { s, l } = isDark ? theme.dark : theme.light;
+    const val = `${theme.hue} ${s}% ${l}%`;
     root.style.setProperty('--primary', val);
     root.style.setProperty('--accent', val);
     root.style.setProperty('--ring', val);

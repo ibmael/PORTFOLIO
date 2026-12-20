@@ -19,9 +19,14 @@ import {
   lucideStar,
   lucideSearch,
   lucideTerminal,
+  lucideSmartphone,
+  lucidePhone,
+  lucideMonitor,
+  lucideMapPin,
+  lucideBadgeCheck,
   lucideCommand,
 } from '@ng-icons/lucide';
-import { bootstrapGithub, bootstrapLinkedin } from '@ng-icons/bootstrap-icons';
+import { bootstrapGithub, bootstrapLinkedin, bootstrapWhatsapp } from '@ng-icons/bootstrap-icons';
 
 import { routes } from './app.routes';
 
@@ -55,6 +60,12 @@ export const appConfig: ApplicationConfig = {
       lucideStar,
       lucideSearch,
       lucideTerminal,
+      lucideSmartphone,
+      lucidePhone,
+      bootstrapWhatsapp,
+      lucideMonitor,
+      lucideMapPin,
+      lucideBadgeCheck,
       lucideCommand,
     }),
   ],

@@ -7,7 +7,8 @@ import { PortfolioProject } from '../../models/project.model';
 import { portfolioProjects } from '../../data/projects.data';
 
 /** Priority filters — only include a tag if at least one project uses it. */
-const PRIORITY_TAGS = ['Angular', 'React', 'Three.js', 'GSAP', 'Redux Toolkit'];
+const PRIORITY_TAGS = ['Angular', 'React', 'Next.js', 'React Native', 'Flutter'];
+const MOBILE_TAGS = ['React Native', 'Flutter'];
 
 function deriveFilters(projects: PortfolioProject[]): string[] {
   const allTags = new Set(projects.flatMap((p) => p.tech));
@@ -39,7 +40,9 @@ export class ProjectsSectionComponent {
   /** Apply show-all/collapse on top of the filtered list. */
   readonly visibleProjects = computed(() => {
     const filtered = this.filteredByTag();
-    return this.showAll() ? filtered : filtered.slice(0, 2);
+    // A tech filter shows every match; only the unfiltered view hides non-featured projects.
+    if (this.showAll() || this.activeFilter() !== 'All') return filtered;
+    return filtered.filter((p) => p.tier === 'featured');
   });
 
   readonly filteredCount = computed(() => this.filteredByTag().length);
@@ -52,9 +55,18 @@ export class ProjectsSectionComponent {
   }
 
   tierColor(tier: PortfolioProject['tier']): string {
-    if (tier === 'standout') return 'text-amber-400';
-    if (tier === 'advanced') return 'text-sky-400';
-    return 'text-primary';
+    return tier === 'featured' ? 'text-primary' : 'text-muted-foreground';
+  }
+
+  tierLabel(tier: PortfolioProject['tier']): string {
+    if (tier === 'course') return 'course project';
+    if (tier === 'side') return 'side project';
+    return 'featured';
+  }
+
+  /** Used by the placeholder panel of projects that have no screenshot. */
+  isMobile(project: PortfolioProject): boolean {
+    return project.tech.some((t) => MOBILE_TAGS.includes(t));
   }
 
   hasLiveDemo(project: PortfolioProject): boolean {
@@ -62,11 +74,11 @@ export class ProjectsSectionComponent {
   }
 
   visibleFeatures(project: PortfolioProject): string[] {
-    return project.features.slice(0, 4);
+    return project.features.slice(0, 3);
   }
 
   hiddenFeatureCount(project: PortfolioProject): number {
-    return Math.max(0, project.features.length - 4);
+    return Math.max(0, project.features.length - 3);
   }
 
   toggleShowAll(): void {
@@ -75,12 +87,6 @@ export class ProjectsSectionComponent {
 
   isExpanded(): boolean {
     return this.showAll();
-  }
-
-  openLiveDemo(project: PortfolioProject): void {
-    if (this.hasLiveDemo(project)) {
-      window.open(project.liveUrl, '_blank', 'noopener,noreferrer');
-    }
   }
 }
 

@@ -6,9 +6,9 @@ import {
   signal,
 } from '@angular/core';
 
-function formatCairoTime(): string {
+function formatRiyadhTime(): string {
   return new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Africa/Cairo',
+    timeZone: 'Asia/Riyadh',
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
@@ -16,7 +16,7 @@ function formatCairoTime(): string {
 }
 
 /**
- * Availability badge showing a pulsing dot + status + live Cairo time.
+ * Availability badge showing a pulsing dot + status + live Riyadh time.
  * Updates every 30 seconds. Cleans up interval on destroy.
  */
 @Component({
@@ -27,20 +27,16 @@ function formatCairoTime(): string {
     <div class="badge">
       <!-- Pulsing dot -->
       <span class="dot-wrapper" aria-hidden="true">
-        @if (isOnline()) {
-          <span class="dot-ping"></span>
-        }
-        <span class="dot" [class.dot--online]="isOnline()"></span>
+        <span class="dot-ping"></span>
+        <span class="dot dot--online"></span>
       </span>
 
       <!-- Status text -->
-      <span class="status" [class.status--online]="isOnline()">
-        {{ isOnline() ? 'Available for work' : 'Offline — back soon' }}
-      </span>
+      <span class="status status--online">Available for work</span>
 
       <!-- Time -->
-      <span class="time" aria-label="Cairo local time">
-        · Cairo {{ time() }}
+      <span class="time" aria-label="Riyadh local time">
+        · Riyadh {{ time() }}
       </span>
     </div>
   `,
@@ -117,8 +113,7 @@ function formatCairoTime(): string {
   `],
 })
 export class AvailabilityBadgeComponent implements OnInit, OnDestroy {
-  readonly time = signal(formatCairoTime());
-  readonly isOnline = signal(false);
+  readonly time = signal(formatRiyadhTime());
 
   private intervalId?: number;
 
@@ -136,9 +131,6 @@ export class AvailabilityBadgeComponent implements OnInit, OnDestroy {
   }
 
   private update(): void {
-    const t = formatCairoTime();
-    this.time.set(t);
-    const hour = Number(t.split(':')[0]);
-    this.isOnline.set(hour >= 9 && hour < 23);
+    this.time.set(formatRiyadhTime());
   }
 }
