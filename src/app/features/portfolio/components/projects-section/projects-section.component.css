@@ -1,1 +1,13 @@
-/* No component-specific styles */
+.card-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--glow-opacity, 0);
+  background: radial-gradient(
+    22rem circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    hsl(var(--primary) / 0.12),
+    transparent 70%
+  );
+  transition: opacity 0.3s ease;
+}

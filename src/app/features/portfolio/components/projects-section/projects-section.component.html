@@ -46,10 +46,12 @@
               appTiltCard
               class="group relative flex h-full w-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:border-primary/60 hover:shadow-[0_0_20px_hsl(var(--primary)/0.15)]"
             >
+              <!-- Soft light that follows the cursor (position set by appTiltCard) -->
+              <span class="card-light" aria-hidden="true"></span>
               @if (!project.cover) {
                 <!-- No screenshot yet: a plain panel that names the platform -->
                 <div
-                  class="flex h-44 items-center justify-center gap-4 border-b border-border bg-secondary/50"
+                  class="flex aspect-video items-center justify-center gap-4 border-b border-border bg-secondary/50"
                   style="background-image: radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px); background-size: 16px 16px;"
                   aria-hidden="true"
                 >
@@ -62,18 +64,15 @@
                   </span>
                 </div>
               } @else {
-                <div class="relative h-44 overflow-hidden bg-muted">
+                <div class="relative aspect-video overflow-hidden border-b border-border bg-muted">
                   <img
                     [src]="project.cover"
                     [alt]="project.title + ' preview'"
                     width="1200"
-                    height="580"
-                    class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    height="675"
+                    class="cover-in h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div
-                    class="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent"
-                  ></div>
                 </div>
               }
 

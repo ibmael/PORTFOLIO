@@ -84,6 +84,10 @@ const TECH_ITEMS = [
       animation: marquee 30s linear infinite;
     }
 
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .marquee-track {
         animation: none;

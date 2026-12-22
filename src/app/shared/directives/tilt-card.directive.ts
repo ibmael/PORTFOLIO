@@ -23,7 +23,7 @@ import {
   selector: '[appTiltCard]',
   standalone: true,
   host: {
-    '[style.transition]': '"transform 0.1s ease"',
+    '[style.transition]': '"transform 0.1s ease, border-color 0.3s ease, box-shadow 0.3s ease"',
     '[style.will-change]': '"transform"',
   },
 })

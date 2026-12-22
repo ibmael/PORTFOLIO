@@ -7,12 +7,12 @@
     <a
       href="#home"
       (click)="closeMenu()"
-      class="min-w-0 max-w-[9rem] xs:max-w-none truncate font-mono text-[11px] sm:text-sm font-bold text-primary transition-opacity hover:opacity-80"
+      class="shrink-0 whitespace-nowrap font-mono text-[11px] sm:text-sm md:text-xs lg:text-sm font-bold text-primary transition-opacity hover:opacity-80"
     >
       &lt;IBRAHIMMAHMOUD /&gt;
     </a>
 
-    <ul class="hidden items-center gap-8 md:flex">
+    <ul class="hidden items-center gap-4 md:flex lg:gap-8">
       @for (link of links; track link.href) {
         <li>
           <a
@@ -24,7 +24,7 @@
           >
             {{ link.label }}
             @if (activeSection() === link.href.replace('#', '')) {
-              <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary shadow-[0_0_10px_hsl(var(--primary))]"></span>
+              <span class="nav-underline absolute bottom-0 left-0 right-0 h-0.5 bg-primary shadow-[0_0_10px_hsl(var(--primary))]"></span>
             }
           </a>
         </li>
@@ -51,7 +51,8 @@
         type="button"
         class="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary"
         aria-label="Toggle theme"
-        (click)="themeService.toggleTheme()"
+        #themeButton
+        (click)="themeService.toggleTheme(themeButton)"
       >
         @if (themeService.theme() === 'dark') {
           <ng-icon name="lucideSun" size="1.1rem" />
