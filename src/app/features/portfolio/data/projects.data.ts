@@ -109,6 +109,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: 'Course project (Elevate). Signals and OnPush throughout, with the auth code split into its own Angular library.',
     liveUrl: '',
     githubUrl: 'https://github.com/ibmael/Core-X',
+    cover: '/assets/corex.webp',
     tier: 'course',
   },
   {
@@ -125,6 +126,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: 'Team project (Elevate). Working inside a shared monorepo with feature branches and an existing NgRx store.',
     liveUrl: '',
     githubUrl: '',
+    cover: '/assets/rose-app.webp',
     tier: 'course',
   },
   {
@@ -158,6 +160,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: 'Side project: a mobile app planned in phases, with written roadmap, architecture and database docs before the code.',
     liveUrl: '',
     githubUrl: 'https://github.com/ibmael/hagty',
+    cover: '/assets/hagty.webp',
     tier: 'side',
   },
   {
@@ -207,22 +210,6 @@ export const portfolioProjects: PortfolioProject[] = [
     liveUrl: 'https://route-social-app-eta.vercel.app/',
     githubUrl: 'https://github.com/ibmael/ROUTE-SOCIAL-APP',
     cover: '/assets/socialapp.webp',
-    tier: 'course',
-  },
-  {
-    title: 'Task Manager',
-    description:
-      'A full-stack Next.js app built at ITI: sign-in, a task list per user, and its own API routes backed by MongoDB.',
-    features: [
-      'App Router pages with shared layout, navbar and a custom 404',
-      'API routes for tasks and users, including update and delete by id',
-      'Sign-in with NextAuth',
-      'Zod validation on the API input',
-    ],
-    tech: ['Next.js', 'React', 'NextAuth', 'MongoDB', 'Zod'],
-    why: 'Course project (ITI). First app where the same codebase serves the pages and the API.',
-    liveUrl: '',
-    githubUrl: 'https://github.com/ibmael/mongoTask',
     tier: 'course',
   },
   {

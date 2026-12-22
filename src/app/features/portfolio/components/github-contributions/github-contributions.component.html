@@ -58,8 +58,8 @@
             </div>
 
             <div class="gh-grid" aria-hidden="true">
-              @for (week of weeks(); track $index) {
-                <div class="gh-week">
+              @for (week of weeks(); track $index; let w = $index) {
+                <div class="gh-week stagger-item" [style.--i]="w * 0.4">
                   @for (level of week; track $index) {
                     <span class="gh-cell" [class]="cellClass(level)"></span>
                   }

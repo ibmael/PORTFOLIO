@@ -1,11 +1,18 @@
 import { Injectable, signal } from '@angular/core';
 
+const SECTION_IDS = ['home', 'projects', 'skills', 'experience', 'about', 'contact'];
+/** Wait for scrolling to settle: browsers limit how often the URL may change. */
+const URL_UPDATE_DELAY_MS = 120;
+
 @Injectable({
   providedIn: 'root',
 })
 export class ScrollSpyService {
   readonly activeSection = signal<string>('home');
-  private readonly sectionVisibility = new Map<string, number>();
+
+  /** The section crossing the reading line, 40% down the screen. */
+  private sectionAtLine = 'home';
+  private urlTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -13,68 +20,52 @@ export class ScrollSpyService {
     }
   }
 
-  private initObserver() {
+  private initObserver(): void {
     if (typeof IntersectionObserver === 'undefined') {
       return;
     }
 
+    // The margins shrink the viewport to one line, so tall and short sections are treated alike.
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            this.sectionVisibility.set(entry.target.id, entry.intersectionRatio);
-          } else {
-            this.sectionVisibility.delete(entry.target.id);
-          }
-        });
-
+        for (const entry of entries) {
+          if (entry.isIntersecting) this.sectionAtLine = entry.target.id;
+        }
         this.updateActiveSection();
       },
-      {
-        rootMargin: '-20% 0px -40% 0px',
-        threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
-      },
+      { rootMargin: '-40% 0px -60% 0px' },
     );
 
-    const sectionIds = ['home', 'projects', 'skills', 'experience', 'about', 'contact'];
-    sectionIds.forEach((id) => {
+    for (const id of SECTION_IDS) {
       const el = document.getElementById(id);
-      if (el) {
-        observer.observe(el);
-      }
-    });
+      if (el) observer.observe(el);
+    }
 
     window.addEventListener(
       'scroll',
       () => {
-        const isBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50;
-        if (isBottom) {
-          this.activeSection.set('contact');
-          return;
-        }
-
         this.updateActiveSection();
+        clearTimeout(this.urlTimer);
+        this.urlTimer = setTimeout(() => this.syncUrl(), URL_UPDATE_DELAY_MS);
       },
       { passive: true },
     );
   }
 
   private updateActiveSection(): void {
-    if (this.sectionVisibility.size === 0) {
-      return;
-    }
+    // The last section can be too short to reach the line.
+    const isBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50;
+    this.activeSection.set(isBottom ? 'contact' : this.sectionAtLine);
+  }
 
-    let activeId = 'home';
-    let maxRatio = -1;
+  /** Keeps the address bar on the visible section without adding history entries. */
+  private syncUrl(): void {
+    const section = this.activeSection();
+    const hash = section === 'home' ? '' : `#${section}`;
+    if (window.location.hash === hash) return;
 
-    this.sectionVisibility.forEach((ratio, id) => {
-      if (ratio > maxRatio) {
-        maxRatio = ratio;
-        activeId = id;
-      }
-    });
-
-    this.activeSection.set(activeId);
+    const { pathname, search } = window.location;
+    window.history.replaceState(window.history.state, '', `${pathname}${search}${hash}`);
   }
 }

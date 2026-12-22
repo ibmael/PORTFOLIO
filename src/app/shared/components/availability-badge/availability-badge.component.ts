@@ -53,6 +53,13 @@ function formatRiyadhTime(): string {
       padding: 0.25rem 0.75rem;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 400px) {
+      .badge {
+        font-size: 0.625rem;
+      }
     }
 
     .dot-wrapper {

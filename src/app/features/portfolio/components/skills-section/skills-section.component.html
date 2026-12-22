@@ -9,13 +9,14 @@
 
     <app-scroll-reveal [delay]="0.08">
       <dl class="divide-y divide-border rounded-lg border border-border bg-card">
-        @for (group of groups; track group.category) {
+        @for (group of groups; track group.category; let row = $index) {
           <div class="grid gap-3 p-5 sm:grid-cols-[10rem_1fr] sm:items-center">
             <dt class="font-mono text-sm font-semibold text-foreground">{{ group.category }}</dt>
             <dd class="flex flex-wrap gap-2">
-              @for (item of group.items; track item) {
+              @for (item of group.items; track item; let i = $index) {
                 <span
-                  class="rounded border border-border bg-secondary/80 px-2.5 py-1 font-mono text-xs text-secondary-foreground"
+                  class="stagger-item rounded border border-border bg-secondary/80 px-2.5 py-1 font-mono text-xs text-secondary-foreground transition-[translate,border-color,color] duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary"
+                  [style.--i]="row * 2 + i"
                 >
                   {{ item }}
                 </span>

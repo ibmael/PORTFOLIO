@@ -44,7 +44,7 @@
 }
 
 /* Hide the line after the last item */
-.timeline-item:last-child .timeline-line {
+.timeline-item--last .timeline-line {
   display: none;
 }
 

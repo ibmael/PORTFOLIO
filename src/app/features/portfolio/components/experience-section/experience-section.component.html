@@ -13,7 +13,7 @@
     <div class="timeline">
       @for (entry of entries; track entry.company; let i = $index) {
         <app-scroll-reveal [delay]="i * 0.15">
-          <div class="timeline-item">
+          <div class="timeline-item" [class.timeline-item--last]="$last">
             <!-- Timeline dot + vertical line -->
             <div class="timeline-rail" aria-hidden="true">
               <span class="timeline-dot"></span>
@@ -32,8 +32,8 @@
                 </header>
 
                 <ul class="experience-list" role="list">
-                  @for (item of entry.responsibilities; track item) {
-                    <li class="experience-list-item">
+                  @for (item of entry.responsibilities; track item; let n = $index) {
+                    <li class="experience-list-item stagger-item" [style.--i]="n * 2 + 4">
                       <span class="experience-bullet" aria-hidden="true">▸</span>
                       <span>{{ item }}</span>
                     </li>
