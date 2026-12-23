@@ -1,0 +1,36 @@
+<dialog
+  #dialog
+  class="lightbox"
+  aria-label="Project screenshot"
+  (cancel)="close($event)"
+  (click)="onBackdropClick($event)"
+  (keydown.arrowright)="step(1)"
+  (keydown.arrowleft)="step(-1)"
+>
+  @if (current(); as project) {
+    <figure class="m-0 overflow-hidden rounded-lg border border-border bg-card shadow-2xl">
+      <img [src]="project.cover" [alt]="project.title + ' screenshot'" class="lightbox-image" />
+      <figcaption class="flex items-center justify-between gap-4 border-t border-border px-4 py-2">
+        <span class="min-w-0" aria-live="polite">
+          <span class="block truncate text-sm font-semibold text-foreground">{{ project.title }}</span>
+          <span class="block truncate font-mono text-xs text-muted-foreground">
+            {{ project.tech.slice(0, 3).join(' · ') }}
+          </span>
+        </span>
+        <span class="flex shrink-0 items-center gap-1">
+          @if (hasMany()) {
+            <button type="button" class="lightbox-button" aria-label="Previous project" (click)="step(-1)">
+              <ng-icon name="lucideChevronLeft" size="1.25rem" />
+            </button>
+            <button type="button" class="lightbox-button" aria-label="Next project" (click)="step(1)">
+              <ng-icon name="lucideChevronRight" size="1.25rem" />
+            </button>
+          }
+          <button type="button" class="lightbox-button" aria-label="Close" (click)="close()">
+            <ng-icon name="lucideX" size="1.25rem" />
+          </button>
+        </span>
+      </figcaption>
+    </figure>
+  }
+</dialog>

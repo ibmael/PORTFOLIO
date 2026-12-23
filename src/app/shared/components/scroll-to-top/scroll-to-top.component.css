@@ -1,1 +1,22 @@
-/* No component-specific styles */
+/* A ring around the button fills up as the page is read. */
+@supports (animation-timeline: scroll()) {
+  .scroll-top::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(
+      hsl(var(--primary)) var(--page-read),
+      hsl(var(--primary) / 0.2) 0
+    );
+    mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    animation: page-read linear both;
+    animation-timeline: scroll(root);
+    pointer-events: none;
+  }
+}
+
+@keyframes page-read {
+  from { --page-read: 0%; }
+  to { --page-read: 100%; }
+}

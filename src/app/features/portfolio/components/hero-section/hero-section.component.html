@@ -1,9 +1,14 @@
 <section
+  #hero
   id="home"
+  (pointermove)="moveSpotlight($event, hero)"
   class="relative min-h-screen flex items-center px-6 md:px-12 lg:px-24 pt-24 pb-16 overflow-hidden transition-colors"
 >
   <!-- Slow drifting light behind the content -->
   <div class="aurora" aria-hidden="true"></div>
+
+  <!-- Grid lines light up around the cursor -->
+  <div class="spotlight" aria-hidden="true"></div>
 
   <div class="hero-stage relative z-10 w-full max-w-5xl mx-auto">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">

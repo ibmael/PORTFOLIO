@@ -3,6 +3,7 @@ import { NgIcon } from '@ng-icons/core';
 import { ScrollRevealComponent } from '../../../../shared/components/scroll-reveal/scroll-reveal.component';
 import { TiltCardDirective } from '../../../../shared/directives/tilt-card.directive';
 import { DecryptTextDirective } from '../../../../shared/directives/decrypt-text.directive';
+import { ProjectLightboxComponent } from '../project-lightbox/project-lightbox.component';
 import { PortfolioProject } from '../../models/project.model';
 import { portfolioProjects } from '../../data/projects.data';
 
@@ -18,7 +19,7 @@ function deriveFilters(projects: PortfolioProject[]): string[] {
 @Component({
   selector: 'app-projects-section',
   standalone: true,
-  imports: [ScrollRevealComponent, TiltCardDirective, DecryptTextDirective, NgIcon],
+  imports: [ScrollRevealComponent, TiltCardDirective, DecryptTextDirective, NgIcon, ProjectLightboxComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projects-section.component.html',
   styleUrl: './projects-section.component.css',
