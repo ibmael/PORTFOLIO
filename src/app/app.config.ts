@@ -25,6 +25,9 @@ import {
   lucideMapPin,
   lucideBadgeCheck,
   lucideCommand,
+  lucideChevronLeft,
+  lucideChevronRight,
+  lucideMaximize2,
 } from '@ng-icons/lucide';
 import { bootstrapGithub, bootstrapLinkedin, bootstrapWhatsapp } from '@ng-icons/bootstrap-icons';
 
@@ -67,6 +70,9 @@ export const appConfig: ApplicationConfig = {
       lucideMapPin,
       lucideBadgeCheck,
       lucideCommand,
+      lucideChevronLeft,
+      lucideChevronRight,
+      lucideMaximize2,
     }),
   ],
 };

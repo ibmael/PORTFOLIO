@@ -64,16 +64,28 @@
                   </span>
                 </div>
               } @else {
-                <div class="relative aspect-video overflow-hidden border-b border-border bg-muted">
+                <button
+                  type="button"
+                  class="group/shot relative block aspect-video w-full shrink-0 cursor-zoom-in overflow-hidden border-b border-border bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                  [attr.aria-label]="'Enlarge ' + project.title + ' screenshot'"
+                  (click)="lightbox.open(project, visibleProjects(), shot)"
+                >
                   <img
+                    #shot
                     [src]="project.cover"
-                    [alt]="project.title + ' preview'"
+                    alt=""
                     width="1200"
                     height="675"
                     class="cover-in h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                   />
-                </div>
+                  <span
+                    class="absolute bottom-3 right-3 z-[2] flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-background/90 text-primary opacity-0 transition duration-300 group-hover/shot:translate-y-0 group-hover/shot:opacity-100 group-focus-visible/shot:translate-y-0 group-focus-visible/shot:opacity-100"
+                    aria-hidden="true"
+                  >
+                    <ng-icon name="lucideMaximize2" size="1rem" />
+                  </span>
+                </button>
               }
 
               <div class="space-y-4 p-6 flex flex-col flex-1">
@@ -178,4 +190,6 @@
       }
     }
   </div>
+
+  <app-project-lightbox #lightbox />
 </section>

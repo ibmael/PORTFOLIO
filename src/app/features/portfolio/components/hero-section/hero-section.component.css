@@ -90,6 +90,27 @@
   to { transform: translate(-7rem, 5rem) scale(1.15); }
 }
 
+/* ── Cursor light on the grid ── */
+
+.spotlight {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(hsl(var(--primary) / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary) / 0.35) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(16rem circle at var(--spot-x, 50%) var(--spot-y, 50%), #000, transparent);
+  transition: opacity 0.5s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :host section:hover .spotlight {
+    opacity: 1;
+  }
+}
+
 @media print {
   .hero-word > span {
     color: inherit;

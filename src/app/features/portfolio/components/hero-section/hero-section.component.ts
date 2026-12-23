@@ -16,4 +16,11 @@ export class HeroSectionComponent {
   /** The resume already has its own button in the hero, so it is left out here. */
   readonly socials = socialLinks.filter((s) => s.id !== 'resume');
   readonly profile = profile;
+
+  moveSpotlight(event: PointerEvent, hero: HTMLElement): void {
+    if (event.pointerType !== 'mouse') return;
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty('--spot-x', `${event.clientX - box.left}px`);
+    hero.style.setProperty('--spot-y', `${event.clientY - box.top}px`);
+  }
 }

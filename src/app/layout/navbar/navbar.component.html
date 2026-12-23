@@ -12,13 +12,13 @@
       &lt;IBRAHIMMAHMOUD /&gt;
     </a>
 
-    <ul class="hidden items-center gap-4 md:flex lg:gap-8">
+    <ul class="relative hidden items-center gap-4 md:flex lg:gap-8">
       @for (link of links; track link.href) {
         <li>
           <a
             [href]="link.href"
             [attr.aria-current]="activeSection() === link.href.replace('#', '') ? 'true' : null"
-            class="relative block py-5 font-mono text-sm transition-colors hover:text-primary"
+            class="nav-link relative block py-5 font-mono text-sm transition-colors hover:text-primary"
             [class.text-primary]="activeSection() === link.href.replace('#', '')"
             [class.text-muted-foreground]="activeSection() !== link.href.replace('#', '')"
           >
@@ -29,6 +29,8 @@
           </a>
         </li>
       }
+      <!-- One line that slides between the links, where the browser supports it -->
+      <li class="nav-slider" role="presentation" aria-hidden="true"></li>
     </ul>
 
     <div class="flex items-center gap-1.5 sm:gap-2">

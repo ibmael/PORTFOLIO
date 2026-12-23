@@ -230,6 +230,31 @@ html:not(.no-splash) body:has(#splash:not(.splash--out)) .hero-stage * {
   from { transform: scaleX(0); }
 }
 
+/* Read by the ring around the scroll-to-top button. */
+@property --page-read {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* A project screenshot growing out of its card (see ProjectLightboxComponent). */
+::view-transition-group(project-shot) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(project-shot),
+::view-transition-new(project-shot) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 /* ─────────────────────────────────────────────────────────────────────────────
    THEME CHANGE — the old page stays still while the new one spreads over it (see ThemeService)
    ───────────────────────────────────────────────────────────────────────────── */
