@@ -74,7 +74,7 @@ export const portfolioProjects: PortfolioProject[] = [
     why: 'A full mobile product in React Native: native Kotlin modules for notifications, SMS and the widget, on-device receipt reading, and a review step so nothing enters the budget without the user.',
     liveUrl: '',
     githubUrl: 'https://github.com/ibmael/feloos',
-    cover: '/assets/feloos.png',
+    cover: '/assets/feloos.webp',
     tier: 'featured',
   },
   {

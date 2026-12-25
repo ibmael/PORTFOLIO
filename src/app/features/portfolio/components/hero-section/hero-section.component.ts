@@ -1,13 +1,14 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
 import { AvailabilityBadgeComponent } from '../../../../shared/components/availability-badge/availability-badge.component';
+import { HeroWorkIndexComponent } from '../hero-work-index/hero-work-index.component';
 import { socialLinks } from '../../data/socials.data';
 import { profile } from '../../data/profile.data';
 
 @Component({
   selector: 'app-hero-section',
   standalone: true,
-  imports: [AvailabilityBadgeComponent, NgIcon],
+  imports: [AvailabilityBadgeComponent, HeroWorkIndexComponent, NgIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './hero-section.component.html',
   styleUrl: './hero-section.component.css',

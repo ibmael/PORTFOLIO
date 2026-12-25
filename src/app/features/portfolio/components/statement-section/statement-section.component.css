@@ -1,0 +1,53 @@
+.statement {
+  margin: 0;
+  font-size: clamp(1.875rem, 4.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+  color: var(--clr-fg);
+  text-wrap: pretty;
+}
+
+/* The pill keeps its place in the line; only the image inside it grows, so the text never reflows. */
+.pic {
+  position: relative;
+  display: inline-block;
+  width: 2.1em;
+  height: 0.86em;
+  margin-inline: 0.06em;
+  vertical-align: -0.08em;
+}
+
+.pic:hover {
+  z-index: 1;
+}
+
+.pic img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  border-radius: 0.43em;
+  object-fit: cover;
+  object-position: top;
+  transform: translate(-50%, -50%);
+  outline: 1px solid var(--clr-border);
+  transition:
+    width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-radius 0.5s ease;
+}
+
+.pic .pic-phones {
+  object-position: 50% 12%;
+}
+
+@media (hover: hover) {
+  .pic:hover img {
+    width: 5.6em;
+    height: 3.15em;
+    border-radius: 0.2em;
+  }
+}

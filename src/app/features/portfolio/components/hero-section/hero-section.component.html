@@ -108,59 +108,8 @@
         </div>
       </div>
 
-      <!-- Right: preview of the two strongest projects -->
-      <a
-        href="#projects"
-        class="hero-preview group relative lg:col-span-5 block w-full max-w-md mx-auto lg:max-w-none pb-10 pl-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 rounded-lg"
-        aria-label="See featured projects: Teacher Assistant and Feloos"
-      >
-        <div
-          class="absolute inset-0 rounded-xl bg-primary/10 blur-3xl opacity-20 group-hover:opacity-40 transition-opacity pointer-events-none"
-          aria-hidden="true"
-        ></div>
-
-        <!-- Web app in a browser frame -->
-        <figure
-          class="relative m-0 overflow-hidden rounded-lg border border-border bg-card shadow-2xl transition-transform duration-500 group-hover:-translate-y-1"
-        >
-          <div class="flex items-center gap-1.5 border-b border-border bg-secondary/60 px-3 py-2">
-            <span class="h-2 w-2 rounded-full bg-red-500/70"></span>
-            <span class="h-2 w-2 rounded-full bg-amber-500/70"></span>
-            <span class="h-2 w-2 rounded-full bg-emerald-500/70"></span>
-          </div>
-          <img
-            src="/assets/teachmate.webp"
-            alt="Teacher Assistant dashboard in Arabic"
-            width="1440"
-            height="1100"
-            class="aspect-[4/3] w-full object-cover object-top"
-          />
-          <figcaption
-            class="absolute bottom-2 right-2 rounded bg-background/90 px-2 py-1 font-mono text-[11px] text-foreground"
-          >
-            Teacher Assistant · Angular
-          </figcaption>
-        </figure>
-
-        <!-- Mobile app in a phone frame -->
-        <figure
-          class="hero-phone absolute bottom-0 left-0 m-0 w-[30%] overflow-hidden rounded-2xl border-4 border-secondary bg-card shadow-2xl transition-transform duration-500 group-hover:translate-y-1"
-        >
-          <img
-            src="/assets/feloos-home.png"
-            alt="Feloos budget app home screen in Arabic"
-            width="390"
-            height="845"
-            class="block w-full"
-          />
-        </figure>
-        <span
-          class="absolute -bottom-1 left-[32%] font-mono text-[11px] text-muted-foreground"
-          aria-hidden="true"
-        >
-          Feloos · React Native
-        </span>
-      </a>
+      <!-- Right: index of the featured projects -->
+      <app-hero-work-index class="hero-preview w-full lg:col-span-5" />
     </div>
   </div>
 

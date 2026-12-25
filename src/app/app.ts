@@ -6,7 +6,7 @@ import { ProjectsSectionComponent } from './features/portfolio/components/projec
 import { AboutSectionComponent } from './features/portfolio/components/about-section/about-section.component';
 import { ContactSectionComponent } from './features/portfolio/components/contact-section/contact-section.component';
 import { ExperienceSectionComponent } from './features/portfolio/components/experience-section/experience-section.component';
-import { GithubContributionsComponent } from './features/portfolio/components/github-contributions/github-contributions.component';
+import { StatementSectionComponent } from './features/portfolio/components/statement-section/statement-section.component';
 import { FooterComponent } from './layout/footer/footer.component';
 import { ScrollToTopComponent } from './shared/components/scroll-to-top/scroll-to-top.component';
 import { TechMarqueeComponent } from './shared/components/tech-marquee/tech-marquee.component';
@@ -23,7 +23,7 @@ import { CommandPaletteComponent } from './shared/components/command-palette/com
     ProjectsSectionComponent,
     AboutSectionComponent,
     ExperienceSectionComponent,
-    GithubContributionsComponent,
+    StatementSectionComponent,
     ContactSectionComponent,
     FooterComponent,
     ScrollToTopComponent,

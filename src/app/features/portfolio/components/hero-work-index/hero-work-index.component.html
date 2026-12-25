@@ -1,0 +1,30 @@
+<a href="#projects" class="stage" aria-label="See featured projects">
+  @for (project of projects; track project.title; let i = $index) {
+    <img
+      [src]="project.cover"
+      alt=""
+      width="1200"
+      height="675"
+      class="shot"
+      [class.shot--active]="active() === i"
+    />
+  }
+</a>
+
+<ul role="list">
+  @for (project of projects; track project.title; let i = $index) {
+    <li>
+      <button
+        type="button"
+        class="entry"
+        [attr.aria-pressed]="active() === i"
+        (mouseenter)="active.set(i)"
+        (focus)="active.set(i)"
+        (click)="active.set(i)"
+      >
+        <span class="entry-title">{{ project.title }}</span>
+        <span class="entry-stack">{{ project.tech[0] }}</span>
+      </button>
+    </li>
+  }
+</ul>
