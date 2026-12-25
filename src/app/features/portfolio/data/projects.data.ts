@@ -255,7 +255,7 @@ export const portfolioProjects: PortfolioProject[] = [
     tier: 'course',
   },
   {
-    title: 'OS Core 3D Landing Page',
+    title: 'Glass 3D Landing Page',
     description:
       'A 3D landing page experiment with Three.js and GSAP scroll animations inside Angular.',
     features: [
