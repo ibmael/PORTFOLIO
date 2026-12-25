@@ -263,7 +263,7 @@ export const portfolioProjects: PortfolioProject[] = [
       'Letters that fly apart and reassemble on scroll with GSAP',
       'Arabic (RTL) and English',
     ],
-    tech: ['Angular', 'Three.js', 'GSAP', 'Tailwind CSS'],
+    tech: ['Angular', 'Three.js', 'GSAP'],
     why: 'Experiment: learning how to run a WebGL scene and scroll animations inside an Angular app.',
     liveUrl: 'https://os-core-interface.vercel.app/',
     githubUrl: 'https://github.com/ibmael/os-core-interface',
