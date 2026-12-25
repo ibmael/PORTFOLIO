@@ -205,16 +205,19 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     title: 'Conner',
     description:
-      'A Flutter app with a full sign-in journey: login, sign-up, OTP verification, password reset and a contact form, on a REST API.',
+      'A Flutter app that detects corn diseases: take or pick a photo and get the disease and its treatment back. Built with teammates; I built the first version of the app’s screens.',
     features: [
-      'Feature-first folders with data and UI layers per feature',
-      'Bloc for state, Dio for networking, GetIt for dependency injection',
-      'Freezed and json_serializable models',
+      'Photo from the camera or gallery, sent to an AI model API',
+      'Disease prediction shown with a suggested treatment',
+      'Login, sign-up, OTP verification and password reset',
+      'Contact form and about page',
+      'Feature-first folders with Bloc, Dio and GetIt',
     ],
-    tech: ['Flutter', 'Dart', 'Bloc', 'Dio', 'Firebase'],
-    why: 'Side project: shows Flutter with a clean feature structure and the common auth flows every mobile app needs.',
+    tech: ['Flutter', 'Dart', 'Bloc', 'Dio'],
+    why: 'Team project. I built the first screens: scan, sign-up, password reset, OTP, contact and about. Teammates added the API integration and Bloc structure.',
     liveUrl: '',
     githubUrl: 'https://github.com/ibmael/conner',
+    cover: '/assets/conner.webp',
     tier: 'side',
   },
   {
