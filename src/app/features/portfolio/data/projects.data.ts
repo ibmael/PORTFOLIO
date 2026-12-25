@@ -107,7 +107,7 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     tech: ['Angular', 'TypeScript', 'Angular Signals', 'PrimeNG', 'Tailwind CSS', 'Vitest'],
     why: 'Course project (Elevate). Signals and OnPush throughout, with the auth code split into its own Angular library.',
-    liveUrl: '',
+    liveUrl: 'https://core-x-flax.vercel.app',
     githubUrl: 'https://github.com/ibmael/Core-X',
     cover: '/assets/corex.webp',
     tier: 'course',
