@@ -259,9 +259,9 @@ export const portfolioProjects: PortfolioProject[] = [
     description:
       'A 3D landing page experiment with Three.js and GSAP scroll animations inside Angular.',
     features: [
-      'GLTF model with dynamic lighting',
-      'Scroll-triggered camera moves with GSAP',
-      'HUD-style interface',
+      'Glass that bends the page’s real headlines',
+      'Letters that fly apart and reassemble on scroll with GSAP',
+      'Arabic (RTL) and English',
     ],
     tech: ['Angular', 'Three.js', 'GSAP', 'Tailwind CSS'],
     why: 'Experiment: learning how to run a WebGL scene and scroll animations inside an Angular app.',
