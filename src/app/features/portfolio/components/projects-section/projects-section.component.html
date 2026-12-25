@@ -156,7 +156,18 @@
                         class="flex min-h-11 items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary"
                       >
                         <ng-icon name="bootstrapGithub" size="0.875rem" />
-                        GitHub
+                        {{ project.mobileGithubUrl ? 'Web code' : 'GitHub' }}
+                      </a>
+                    }
+                    @if (project.mobileGithubUrl) {
+                      <a
+                        [href]="project.mobileGithubUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex min-h-11 items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary"
+                      >
+                        <ng-icon name="bootstrapGithub" size="0.875rem" />
+                        Mobile code
                       </a>
                     }
                   </div>
