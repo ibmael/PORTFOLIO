@@ -78,6 +78,26 @@ export const portfolioProjects: PortfolioProject[] = [
     tier: 'featured',
   },
   {
+    title: 'Mawaqeet',
+    description:
+      'An Arabic web app for prayer times, adhkar, Quran recitation and hadith. Everything the user saves stays in their browser; there is no backend.',
+    features: [
+      'Prayer times calculated in the browser, by city or location',
+      'Sun path that follows the day from Fajr to Isha',
+      'Quran recitation that follows the text ayah by ayah',
+      'Qibla direction, prayer log and khatma tracker',
+      'Hadith submission with a review step before publishing',
+      'Light and dark themes, and a splash screen with synthesized sound',
+      '36 unit tests with Vitest',
+    ],
+    tech: ['Angular', 'TypeScript', 'Angular Signals', 'Vitest'],
+    why: 'Side project: an Arabic-first interface designed around the sun’s path, with signals and OnPush throughout and hand-written CSS theme variables instead of a UI library.',
+    liveUrl: '',
+    githubUrl: 'https://github.com/ibmael/mawaqeet',
+    cover: '/assets/mawaqeet.webp',
+    tier: 'side',
+  },
+  {
     title: 'Salla Storefront & Admin',
     description:
       'An Angular storefront and admin dashboard in one app, with mock data and a simulated checkout.',
