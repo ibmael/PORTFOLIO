@@ -92,7 +92,7 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     tech: ['Angular', 'TypeScript', 'Angular Signals', 'Vitest'],
     why: 'Side project: an Arabic-first interface designed around the sun’s path, with signals and OnPush throughout and hand-written CSS theme variables instead of a UI library.',
-    liveUrl: '',
+    liveUrl: 'https://mawaqeet-tau.vercel.app',
     githubUrl: 'https://github.com/ibmael/mawaqeet',
     cover: '/assets/mawaqeet.webp',
     tier: 'side',
