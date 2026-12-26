@@ -1,205 +1,95 @@
-<section
-  id="projects"
-  class="bg-card/40 py-24 px-6 md:px-12 lg:px-24 transition-colors"
->
-  <div class="mx-auto max-w-5xl">
-    <app-scroll-reveal>
-      <p class="font-mono text-xs tracking-wider text-primary mb-2" appDecryptText>// projects</p>
-      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-3">
-        Featured Work
-      </h2>
-      <p class="mb-8 max-w-2xl font-mono text-xs text-muted-foreground">
-        Four projects I would walk you through in an interview. Course and side projects are under “Show more”.
-      </p>
+<section id="projects" class="bg-card/40 pt-24 pb-24 transition-colors">
+  <div class="px-6 md:px-12 lg:px-24">
+    <div class="mx-auto max-w-5xl">
+      <app-scroll-reveal>
+        <p class="font-mono text-xs tracking-wider text-primary mb-2" appDecryptText>// projects</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-3">
+          Featured Work
+        </h2>
+        <p class="mb-8 max-w-2xl text-muted-foreground">
+          Four projects I would walk you through in an interview, then
+          {{ others.length }} more from courses, teams and side work.
+        </p>
 
-      <!-- Filter bar -->
-      <div class="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter projects by technology">
-        @for (filter of filters; track filter) {
-          <button
-            type="button"
-            (click)="setFilter(filter)"
-            [attr.aria-pressed]="activeFilter() === filter"
-            class="font-mono text-xs px-3 py-1.5 rounded border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-            [class]="activeFilter() === filter
-              ? 'border-primary bg-primary/10 text-primary'
-              : 'border-border bg-secondary/60 text-muted-foreground hover:border-primary/50 hover:text-foreground'"
-          >
-            @if (filter === 'All') {
-              <span>all</span>
-            } @else {
-              <span>{{ filter }}</span>
-            }
-          </button>
-        }
-      </div>
-    </app-scroll-reveal>
-
-    @if (filteredCount() === 0) {
-      <p class="font-mono text-sm text-muted-foreground text-center py-12">
-        No projects match <span class="text-primary">{{ activeFilter() }}</span>.
-      </p>
-    } @else {
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-2 items-stretch">
-        @for (project of visibleProjects(); track project.title; let i = $index) {
-          <app-scroll-reveal class="h-full flex" [delay]="i * 0.12">
-            <article
-              appTiltCard
-              class="group relative flex h-full w-full flex-col overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:border-primary/60 hover:shadow-[0_0_20px_hsl(var(--primary)/0.15)]"
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by technology">
+          @for (filter of filters; track filter) {
+            <button
+              type="button"
+              (click)="activeFilter.set(filter)"
+              [attr.aria-pressed]="activeFilter() === filter"
+              class="font-mono text-sm px-4 min-h-10 rounded border transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+              [class]="
+                activeFilter() === filter
+                  ? 'border-primary bg-primary/10 text-primary'
+                  : 'border-border bg-secondary/60 text-muted-foreground hover:border-primary/50 hover:text-foreground'
+              "
             >
-              <!-- Soft light that follows the cursor (position set by appTiltCard) -->
-              <span class="card-light" aria-hidden="true"></span>
-              @if (!project.cover) {
-                <!-- No screenshot yet: a plain panel that names the platform -->
-                <div
-                  class="flex aspect-video items-center justify-center gap-4 border-b border-border bg-secondary/50"
-                  style="background-image: radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px); background-size: 16px 16px;"
-                  aria-hidden="true"
-                >
-                  <span class="flex h-16 w-16 items-center justify-center rounded-2xl border border-primary/40 bg-card text-primary">
-                    <ng-icon [name]="isMobile(project) ? 'lucideSmartphone' : 'lucideMonitor'" size="1.75rem" />
-                  </span>
-                  <span class="flex flex-col font-mono">
-                    <span class="text-sm font-semibold text-foreground">{{ project.tech[0] }}</span>
-                    <span class="text-xs text-muted-foreground">{{ isMobile(project) ? 'mobile app' : 'web app' }}</span>
-                  </span>
-                </div>
-              } @else {
-                <button
-                  type="button"
-                  class="group/shot relative block aspect-video w-full shrink-0 cursor-zoom-in overflow-hidden border-b border-border bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
-                  [attr.aria-label]="'Enlarge ' + project.title + ' screenshot'"
-                  (click)="lightbox.open(project, visibleProjects(), shot)"
+              {{ filter }}
+            </button>
+          }
+        </div>
+      </app-scroll-reveal>
+    </div>
+  </div>
+
+  @if (activeFilter() === 'All') {
+    <app-project-showcase
+      class="mt-10 lg:mt-0"
+      [projects]="featured"
+      (opened)="lightbox.open($event.project, projects, $event.thumb)"
+    />
+  }
+
+  <div class="px-6 md:px-12 lg:px-24">
+    <div class="mx-auto mt-16 max-w-5xl">
+      <h3 class="mb-6 text-2xl font-bold tracking-tight text-foreground" aria-live="polite">
+        {{ listTitle() }}
+      </h3>
+      <app-scroll-reveal>
+        <ul class="grid gap-x-10 lg:grid-cols-2">
+          @for (project of listed(); track activeFilter() + project.title; let i = $index) {
+            <li class="stagger-item border-t border-border" [style.--i]="i * 1.5">
+              <button
+                type="button"
+                class="group grid h-full w-full grid-cols-[7rem_minmax(0,1fr)] items-start gap-4 py-5 text-start sm:grid-cols-[9rem_minmax(0,1fr)]"
+                (click)="lightbox.open(project, projects, thumb)"
+              >
+                <span
+                  class="overflow-hidden rounded-md border border-border transition-colors group-hover:border-primary"
                 >
                   <img
-                    #shot
+                    #thumb
                     [src]="project.cover"
                     alt=""
-                    width="1200"
-                    height="675"
-                    class="cover-in h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    width="320"
+                    height="200"
                     loading="lazy"
-                  />
-                  <span
-                    class="absolute bottom-3 right-3 z-[2] flex h-9 w-9 translate-y-1 items-center justify-center rounded-full bg-background/90 text-primary opacity-0 transition duration-300 group-hover/shot:translate-y-0 group-hover/shot:opacity-100 group-focus-visible/shot:translate-y-0 group-focus-visible/shot:opacity-100"
-                    aria-hidden="true"
-                  >
-                    <ng-icon name="lucideMaximize2" size="1rem" />
-                  </span>
-                </button>
-              }
-
-              <div class="space-y-4 p-6 flex flex-col flex-1">
-                <div>
-                  <span class="text-xs font-semibold" [class]="tierColor(project.tier)">
-                    {{ tierLabel(project.tier) }}
-                  </span>
-                  <h3 class="mt-1 text-xl font-bold tracking-tight text-foreground line-clamp-2">
-                    {{ project.title }}
-                  </h3>
-                </div>
-
-                <p class="text-sm leading-relaxed text-muted-foreground line-clamp-3">
-                  {{ project.description }}
-                </p>
-
-                <ul class="space-y-1.5 font-mono text-xs">
-                  @for (feature of visibleFeatures(project); track feature) {
-                    <li class="flex items-start gap-2 text-muted-foreground">
-                      <span class="mt-0.5 shrink-0 text-primary">▸</span>
-                      <span>{{ feature }}</span>
-                    </li>
-                  }
-                  @if (hiddenFeatureCount(project) > 0) {
-                    <li class="text-muted-foreground pl-4">
-                      +{{ hiddenFeatureCount(project) }} more features
-                    </li>
-                  }
-                </ul>
-
-                <div class="flex flex-wrap gap-2">
-                  @for (item of project.tech; track item) {
+                    class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-110"
+                /></span>
+                <span>
+                  <span class="flex flex-wrap items-baseline justify-between gap-x-3">
                     <span
-                      class="rounded border px-2 py-1 font-mono text-xs transition-colors duration-150"
-                      [class]="item === activeFilter()
-                        ? 'border-primary bg-primary/10 text-primary'
-                        : 'border-border bg-secondary/80 text-secondary-foreground'"
+                      class="font-semibold text-foreground transition-colors group-hover:text-primary"
                     >
-                      {{ item }}
+                      {{ project.title }}
                     </span>
-                  }
-                </div>
-
-                <div class="border-t border-border pt-4 mt-auto">
-                  <div class="flex items-start gap-2 mb-4">
-                    <ng-icon name="lucideStar" size="0.875rem" class="text-primary shrink-0 mt-0.5" />
-                    <p class="text-xs leading-relaxed text-muted-foreground line-clamp-3">
-                      {{ project.why }}
-                    </p>
-                  </div>
-                  <div class="flex gap-4 font-mono text-xs font-medium">
-                    @if (hasLiveDemo(project)) {
-                      <a
-                        [href]="project.liveUrl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex min-h-11 items-center gap-1.5 text-primary transition-colors hover:text-primary/80"
-                      >
-                        <ng-icon name="lucideExternalLink" size="0.875rem" />
-                        Live Demo
-                      </a>
-                    }
-                    @if (project.githubUrl) {
-                      <a
-                        [href]="project.githubUrl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex min-h-11 items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary"
-                      >
-                        <ng-icon name="bootstrapGithub" size="0.875rem" />
-                        {{ project.mobileGithubUrl ? 'Web code' : 'GitHub' }}
-                      </a>
-                    }
-                    @if (project.mobileGithubUrl) {
-                      <a
-                        [href]="project.mobileGithubUrl"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex min-h-11 items-center gap-1.5 text-muted-foreground transition-colors hover:text-primary"
-                      >
-                        <ng-icon name="bootstrapGithub" size="0.875rem" />
-                        Mobile code
-                      </a>
-                    }
-                  </div>
-                </div>
-              </div>
-            </article>
-          </app-scroll-reveal>
-        }
-      </div>
-
-      @if (filteredCount() > visibleCount() || isExpanded()) {
-        <div class="mt-10 flex justify-center">
-          <button
-            type="button"
-            class="inline-flex items-center gap-2 rounded-md font-mono text-sm text-primary transition-colors hover:text-primary/80 hover:bg-primary/10 px-4 py-2"
-            (click)="toggleShowAll()"
-          >
-            <span>
-              {{ isExpanded() ? 'Show Less' : 'Show More' }}
-            </span>
-            <span class="text-xs text-muted-foreground">
-              ({{ visibleCount() }}/{{ filteredCount() }})
-            </span>
-            @if (isExpanded()) {
-              <ng-icon name="lucideChevronUp" size="1rem" />
-            } @else {
-              <ng-icon name="lucideChevronDown" size="1rem" />
-            }
-          </button>
-        </div>
-      }
-    }
+                    <span class="text-xs text-muted-foreground">{{
+                      tierLabels[project.tier]
+                    }}</span>
+                  </span>
+                  <span class="mt-1 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+                    {{ project.description }}
+                  </span>
+                  <span class="mt-1.5 block font-mono text-xs text-primary">
+                    {{ project.tech.slice(0, 4).join(', ') }}
+                  </span>
+                </span>
+              </button>
+            </li>
+          }
+        </ul>
+      </app-scroll-reveal>
+    </div>
   </div>
 
   <app-project-lightbox #lightbox />

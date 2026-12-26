@@ -1,0 +1,152 @@
+:host {
+  display: block;
+}
+
+.track {
+  display: grid;
+  gap: 4rem;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  padding-inline: 1.5rem;
+}
+
+.shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: hsl(var(--muted));
+}
+
+.shot:hover {
+  border-color: hsl(var(--primary));
+}
+
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Blurred while tiny and then scaled up, which costs far less than blurring a full-size image. */
+.glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10rem;
+  height: 6rem;
+  max-width: none;
+  object-fit: cover;
+  filter: blur(14px) saturate(1.8);
+  opacity: 0.22;
+  transform: translate(-50%, -50%) scale(2.4, 5);
+  pointer-events: none;
+}
+
+.features {
+  list-style: disc;
+  padding-inline-start: 1.1rem;
+}
+
+.features li::marker {
+  color: hsl(var(--primary));
+}
+
+.progress {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .panel {
+    padding-inline: 3rem;
+  }
+}
+
+.stage.is-sideways {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: 4rem;
+  overflow: clip;
+}
+
+.is-sideways .track {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  width: max-content;
+  min-height: 0;
+}
+
+.is-sideways .panel {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+  width: 88vw;
+  padding-inline: 6rem 0;
+}
+
+.is-sideways .panel:last-child {
+  width: 100vw;
+  padding-inline-end: 6rem;
+}
+
+.is-sideways .shot {
+  aspect-ratio: auto;
+  height: min(64vh, 38rem);
+}
+
+/* Wider than its frame, to leave room for the drift. */
+.is-sideways .shot img {
+  width: 112%;
+  max-width: none;
+}
+
+.is-sideways .glow {
+  transform: translate(-50%, -50%) scale(8, 4.6);
+}
+
+.is-sideways .progress {
+  display: block;
+  height: 3px;
+  margin: 0 6rem 2rem;
+  border-radius: 9px;
+  background: hsl(var(--border));
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: hsl(var(--primary));
+  transform-origin: left;
+}
+
+/* Laptops: the full list is one click away in the details. */
+@media (max-height: 760px) {
+  .is-sideways .features {
+    display: none;
+  }
+}
+
+@media print {
+  .is-sideways .track {
+    display: block;
+  }
+
+  .stage.is-sideways {
+    height: auto;
+  }
+
+  .glow {
+    display: none;
+  }
+}

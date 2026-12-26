@@ -1,59 +1,58 @@
-# Portifolio
+# Ibrahim Mahmoud, frontend developer
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.6.
+My portfolio: the projects I have built in Angular, React, React Native and Flutter, and how to reach me.
 
-## Development server
+**[ibrahimmahmoud.vercel.app](https://ibrahimmahmoud.vercel.app/)** · [LinkedIn](https://www.linkedin.com/in/ibrahimelghandour) · [CV (PDF)](https://ibrahimmahmoud.vercel.app/IbrahimElghandourCV.pdf)
 
-To start a local development server, run:
+[![Portfolio preview](public/og-image.png)](https://ibrahimmahmoud.vercel.app/)
 
-```bash
-ng serve
-```
+## Projects to look at first
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| | Project | Built with |
+|---|---|---|
+| <img src="public/assets/teachmate.webp" width="220" alt="Teacher Assistant dashboard"> | **Teacher Assistant**<br>Students, schedule, payments and reports for a working private tutor.<br>[Live](https://teachmate-six.vercel.app) · [Code](https://github.com/ibmael/teachmate) | Angular, Signals, Tailwind CSS, Vitest |
+| <img src="public/assets/am-medical.webp" width="220" alt="AM Medical catalog"> | **AM Medical**<br>A medical equipment catalog in Arabic and English.<br>[Live](https://am-medical.vercel.app/) · [Code](https://github.com/ibmael/AM-Medical) | Angular, Signals, Tailwind CSS |
+| <img src="public/assets/react-iti-ecommerce.webp" width="220" alt="Nexus Store home page"> | **Nexus Store**<br>A storefront with a hand-written design system.<br>[Live](https://e-commerce-iti-react.vercel.app/) · [Code](https://github.com/ibmael/e-commerce-iti-react) | React, Redux Toolkit, Vite |
+| <img src="public/assets/feloos.webp" width="220" alt="Feloos budget app"> | **Feloos**<br>An Android budget app that drafts expenses from bank notifications.<br>[Code](https://github.com/ibmael/feloos) | React Native, Expo, Kotlin |
 
-## Code scaffolding
+The site lists 16 projects in total, including course, team and side work.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## How the site is built
 
-```bash
-ng generate component component-name
-```
+- **Angular 22** with standalone components, signals and `OnPush`
+- **Tailwind CSS 4** on top of semantic colour tokens, so dark mode, light mode and the accent picker share one source
+- **Typed content**: projects, skills and experience live in data files, separate from the components
+- **Keyboard friendly**: a command palette on <kbd>Ctrl</kbd> <kbd>K</kbd> and visible focus states
+- **GSAP ScrollTrigger** moves the featured projects sideways as you scroll; it loads after the page, and `prefers-reduced-motion` turns it off
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Run it locally
 
 ```bash
-ng build
+git clone https://github.com/ibmael/PORTFOLIO.git
+cd PORTFOLIO
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open `http://localhost:4200`. Use `npm run build` for a production build and `npm test` for the Vitest suite.
 
-## Running unit tests
+## Where things are
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```text
+src/app
+├── core/        theme, scroll position and command palette services
+├── layout/      navbar and footer
+├── shared/      reusable components and directives
+└── features/
+    └── portfolio/
+        ├── components/   one folder per page section
+        ├── data/         projects, skills, experience, contact links
+        └── models/       types for that data
 ```
 
-## Running end-to-end tests
+To add a project, add an entry to `src/app/features/portfolio/data/projects.data.ts` and its cover image to `public/assets`.
 
-For end-to-end (e2e) testing, run:
+## Contact
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+I live in Riyadh, I am authorized to work in Saudi Arabia, and I am looking for my first frontend role.
+Write to me at [ibrahimmahmoudelghandour@gmail.com](mailto:ibrahimmahmoudelghandour@gmail.com).

@@ -10,8 +10,8 @@ export interface PortfolioProject {
   githubUrl: string;
   /** Set when the mobile version lives in its own repository. */
   mobileGithubUrl?: string;
-  /** Screenshot path; cards without one show a platform panel instead. */
-  cover?: string;
-  /** featured: shown first; course and side projects sit behind "Show more". */
+  /** Screenshot path. */
+  cover: string;
+  /** featured: large panels; course and side projects are listed below them. */
   tier: 'featured' | 'course' | 'side';
 }

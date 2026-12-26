@@ -9,15 +9,16 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
+import { ProjectLinksComponent } from '../project-links/project-links.component';
 import { PortfolioProject } from '../../models/project.model';
 
 const TRANSITION_NAME = 'project-shot';
 
-/** Shows a project screenshot in full; it grows out of the clicked card and shrinks back into it. */
+/** Shows a project in full; its screenshot grows out of the clicked card and shrinks back into it. */
 @Component({
   selector: 'app-project-lightbox',
   standalone: true,
-  imports: [NgIcon],
+  imports: [NgIcon, ProjectLinksComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-lightbox.component.html',
   styleUrl: './project-lightbox.component.css',
@@ -35,20 +36,23 @@ export class ProjectLightboxComponent {
   private openedAt = 0;
 
   open(project: PortfolioProject, projects: PortfolioProject[], thumb: HTMLElement): void {
-    const items = projects.filter((p) => p.cover);
     this.thumb = thumb;
-    this.openedAt = items.indexOf(project);
+    this.openedAt = projects.indexOf(project);
 
     thumb.style.viewTransitionName = TRANSITION_NAME;
     this.morph(async () => {
       thumb.style.viewTransitionName = '';
-      this.items.set(items);
+      this.items.set(projects);
       this.index.set(this.openedAt);
       this.appRef.tick();
       const dialog = this.dialog().nativeElement;
       dialog.showModal();
+      dialog.scrollTop = 0;
       // The browser captures the new view when this resolves, so the image must be ready.
-      await dialog.querySelector('img')?.decode().catch(() => undefined);
+      await dialog
+        .querySelector('img')
+        ?.decode()
+        .catch(() => undefined);
     });
   }
 
@@ -57,17 +61,21 @@ export class ProjectLightboxComponent {
     const dialog = this.dialog().nativeElement;
     const thumb = this.index() === this.openedAt ? this.thumb : undefined;
 
-    this.morph(() => {
-      if (thumb) thumb.style.viewTransitionName = TRANSITION_NAME;
-      dialog.close();
-    }, () => {
-      if (thumb) thumb.style.viewTransitionName = '';
-    });
+    this.morph(
+      () => {
+        if (thumb) thumb.style.viewTransitionName = TRANSITION_NAME;
+        dialog.close();
+      },
+      () => {
+        if (thumb) thumb.style.viewTransitionName = '';
+      },
+    );
   }
 
   step(by: 1 | -1): void {
     const count = this.items().length;
     this.index.update((i) => (i + by + count) % count);
+    this.dialog().nativeElement.scrollTop = 0;
   }
 
   /** A click on the dialog itself, not its content, is a click on the backdrop. */

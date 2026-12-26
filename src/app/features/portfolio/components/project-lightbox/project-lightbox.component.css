@@ -1,8 +1,10 @@
 .lightbox {
   width: min(64rem, calc(100vw - 2rem));
   max-width: none;
-  max-height: none;
+  max-height: calc(100dvh - 2rem);
   margin: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0;
   border: 0;
   background: transparent;
@@ -16,8 +18,9 @@
 .lightbox-image {
   display: block;
   width: 100%;
-  max-height: calc(100dvh - 8rem);
-  object-fit: contain;
+  max-height: 60dvh;
+  object-fit: cover;
+  object-position: top;
   view-transition-name: project-shot;
 }
 
@@ -43,4 +46,32 @@
 .lightbox-button:focus-visible {
   outline: 2px solid hsl(var(--primary));
   outline-offset: -2px;
+}
+
+/* The text follows the screenshot in, one block after another. */
+.details > div > * {
+  animation: detail-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.details > div > :nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.details > div > :nth-child(2) {
+  animation-delay: 0.27s;
+}
+
+.details > div > :nth-child(3) {
+  animation-delay: 0.34s;
+}
+
+.details > div > :nth-child(n + 4) {
+  animation-delay: 0.41s;
+}
+
+@keyframes detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
 }

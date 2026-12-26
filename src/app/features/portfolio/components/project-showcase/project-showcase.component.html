@@ -1,0 +1,43 @@
+<div #stage class="stage">
+  <div #track class="track">
+    @for (project of projects(); track project.title; let i = $index) {
+      <article class="panel" (focusin)="onFocus($event, i)">
+        <!-- The project's own screenshot, blurred, colours the space around it. -->
+        <img class="glow" [src]="project.cover" alt="" aria-hidden="true" loading="lazy" />
+
+        <button
+          type="button"
+          class="shot"
+          [attr.aria-label]="'Full details of ' + project.title"
+          (click)="opened.emit({ project, thumb: shot })"
+        >
+          <img #shot [src]="project.cover" alt="" width="1200" height="675" loading="lazy" />
+        </button>
+
+        <div class="info relative">
+          <h3 class="text-2xl font-bold tracking-tight text-foreground md:text-4xl">
+            {{ project.title }}
+          </h3>
+          <p class="mt-2 font-mono text-sm text-primary">{{ project.tech.join(', ') }}</p>
+          <p class="mt-4 leading-relaxed text-foreground">{{ project.description }}</p>
+          <ul class="features mt-4 space-y-1.5 text-sm text-muted-foreground">
+            @for (feature of project.features.slice(0, 3); track feature) {
+              <li>{{ feature }}</li>
+            }
+          </ul>
+          <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <button
+              type="button"
+              class="shine min-h-11 rounded-md bg-primary px-5 text-sm font-semibold text-primary-foreground"
+              (click)="opened.emit({ project, thumb: shot })"
+            >
+              Full details
+            </button>
+            <app-project-links [project]="project" />
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+  <div class="progress" aria-hidden="true"><span #progress></span></div>
+</div>

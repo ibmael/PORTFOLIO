@@ -245,13 +245,13 @@ export const portfolioProjects: PortfolioProject[] = [
     description:
       'An Angular storefront on a course API: auth, product browsing, cart, wishlist, checkout and order history.',
     features: [
-      'Authentication with protected routes',
+      'Search, with category and brand filters',
       'Cart and wishlist with live counts',
-      'Checkout flow and order history',
-      'Server-side rendering with hydration',
+      'Cash or card checkout and order history',
+      'Login, password change and protected routes',
     ],
     tech: ['Angular', 'TypeScript', 'RxJS', 'Tailwind CSS'],
-    why: 'Course project (Route Academy). Practice with guards, interceptors, SSR and lazy routes against a real REST API.',
+    why: 'Course project (Route Academy). Practice with guards, interceptors and lazy routes against a real REST API.',
     liveUrl: 'https://e-commerceroute.vercel.app/',
     githubUrl: 'https://github.com/ibmael/e-commerce-route',
     cover: '/assets/ecommerce.webp',
@@ -260,12 +260,12 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     title: 'Social App',
     description:
-      'An Angular social feed on a course API: auth, guarded routes, feed and profile pages.',
+      'An Angular social app on a course API: posts, comments, profiles and notifications.',
     features: [
-      'Login, register and password recovery',
-      'Guards that redirect guests to login',
-      'Global loading and toasts through HTTP interceptors',
-      'Lazy-loaded feature routes',
+      'Posts, comments and replies, with editing',
+      'Likes, saved posts, sharing and notifications',
+      'People search and following',
+      'Sign-up and login with guarded routes',
     ],
     tech: ['Angular', 'TypeScript', 'Tailwind CSS'],
     why: 'Course project (Route Academy). Practice with route guards and interceptor-driven HTTP flows.',
