@@ -98,6 +98,25 @@ export const portfolioProjects: PortfolioProject[] = [
     tier: 'side',
   },
   {
+    title: 'WhereToWork',
+    description:
+      'A map of 818 companies in Riyadh for job seekers: find a company, open its careers page, and see how to reach it by metro, bus or car.',
+    features: [
+      'Search in Arabic and English by company, field or district',
+      'Careers page links for 221 companies',
+      'Metro and bus directions from your location, with stops, walking and estimated times',
+      'Live position tracking on the way to the company',
+      'Sound effects generated in the browser with Web Audio',
+      'Arabic (RTL) and English, light and dark themes, for desktop and mobile',
+    ],
+    tech: ['JavaScript', 'MapLibre GL', 'Web Audio', 'ASP.NET Core', 'SQL Server'],
+    why: 'Side project: a job search that starts from the map. The public site is static and runs without a server. The ASP.NET Core API runs only on my computer, where it sends my CV and tracks replies.',
+    liveUrl: 'https://wheretowork-riyadh.vercel.app',
+    githubUrl: 'https://github.com/ibmael/where-to-work',
+    cover: '/assets/where-to-work.webp',
+    tier: 'side',
+  },
+  {
     title: 'SMS Map',
     description:
       'A 3D map of 140 organisations linked to bulk SMS in Saudi Arabia, with their provider, yearly volume and sources where these are public.',
