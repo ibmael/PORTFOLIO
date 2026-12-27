@@ -15,7 +15,7 @@ My portfolio: the projects I have built in Angular, React, React Native and Flut
 | <img src="public/assets/react-iti-ecommerce.webp" width="220" alt="Nexus Store home page"> | **Nexus Store**<br>A storefront with a hand-written design system.<br>[Live](https://e-commerce-iti-react.vercel.app/) · [Code](https://github.com/ibmael/e-commerce-iti-react) | React, Redux Toolkit, Vite |
 | <img src="public/assets/feloos.webp" width="220" alt="Feloos budget app"> | **Feloos**<br>An Android budget app that drafts expenses from bank notifications.<br>[Code](https://github.com/ibmael/feloos) | React Native, Expo, Kotlin |
 
-The site lists 17 projects in total, including course, team and side work.
+The site lists 18 projects in total, including course, team and side work.
 
 ## How the site is built
 

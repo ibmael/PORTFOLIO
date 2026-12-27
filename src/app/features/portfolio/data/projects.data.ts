@@ -98,6 +98,24 @@ export const portfolioProjects: PortfolioProject[] = [
     tier: 'side',
   },
   {
+    title: 'SMS Map',
+    description:
+      'A 3D map of 128 organisations linked to bulk SMS in Saudi Arabia, with their provider, yearly volume and sources where these are public.',
+    features: [
+      'Central Riyadh in 3D: 12,934 buildings from open map data; most heights and all facades are approximate',
+      'Volumes labelled as published or estimated, and left blank when no source was found',
+      'Filters by sector, provider, city and volume, with a shareable link for each organisation',
+      'Market overview of published SMS contracts, and CSV export',
+      'Arabic (RTL) and English, for desktop and mobile',
+    ],
+    tech: ['Angular', 'TypeScript', 'Angular Signals', 'CesiumJS', 'Tailwind CSS', 'Vitest'],
+    why: 'Side project: a real 3D city in the browser without a paid map key. Scripts turn open building footprints into 3D tiles, and CesiumJS loads only when the map opens.',
+    liveUrl: 'https://sms-map.vercel.app',
+    githubUrl: 'https://github.com/ibmael/sms-map',
+    cover: '/assets/sms-map.webp',
+    tier: 'side',
+  },
+  {
     title: 'Half Million Coffee Concept',
     description:
       'An unofficial Arabic landing page concept for the Saudi coffee brand Half Million. A personal design exercise, not made for or affiliated with the brand.',
