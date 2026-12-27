@@ -127,7 +127,7 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
     tech: ['React', 'TypeScript', 'GSAP', 'Vite'],
     why: 'Design exercise: one idea taken from the brand’s name, carried through every transition, with plain CSS and GSAP ScrollTrigger.',
-    liveUrl: '',
+    liveUrl: 'https://half-million-coffee.vercel.app',
     githubUrl: 'https://github.com/ibmael/half-million-coffee',
     cover: '/assets/half-million.webp',
     tier: 'side',
