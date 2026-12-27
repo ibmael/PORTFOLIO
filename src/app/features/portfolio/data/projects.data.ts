@@ -100,7 +100,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     title: 'SMS Map',
     description:
-      'A 3D map of 128 organisations linked to bulk SMS in Saudi Arabia, with their provider, yearly volume and sources where these are public.',
+      'A 3D map of 140 organisations linked to bulk SMS in Saudi Arabia, with their provider, yearly volume and sources where these are public.',
     features: [
       'Central Riyadh in 3D: 12,934 buildings from open map data; most heights and all facades are approximate',
       'Volumes labelled as published or estimated, and left blank when no source was found',
