@@ -98,6 +98,23 @@ export const portfolioProjects: PortfolioProject[] = [
     tier: 'side',
   },
   {
+    title: 'Half Million Coffee Concept',
+    description:
+      'An unofficial Arabic landing page concept for the Saudi coffee brand Half Million. A personal design exercise, not made for or affiliated with the brand.',
+    features: [
+      'Product photos that change as two halves meeting',
+      'Page accent colour that follows the chosen drink',
+      'Closing scene where scrolling joins the two halves of one cup',
+      'Arabic (RTL) layout for desktop and mobile',
+    ],
+    tech: ['React', 'TypeScript', 'GSAP', 'Vite'],
+    why: 'Design exercise: one idea taken from the brand’s name, carried through every transition, with plain CSS and GSAP ScrollTrigger.',
+    liveUrl: '',
+    githubUrl: 'https://github.com/ibmael/half-million-coffee',
+    cover: '/assets/half-million.webp',
+    tier: 'side',
+  },
+  {
     title: 'Salla Storefront & Admin',
     description:
       'An Angular storefront and admin dashboard in one app, with mock data and a simulated checkout.',
