@@ -22,6 +22,7 @@ import {
   lucideCommand,
   lucideChevronLeft,
   lucideChevronRight,
+  lucideSmartphone,
 } from '@ng-icons/lucide';
 import { bootstrapGithub, bootstrapLinkedin, bootstrapWhatsapp } from '@ng-icons/bootstrap-icons';
 
@@ -61,6 +62,7 @@ export const appConfig: ApplicationConfig = {
       lucideCommand,
       lucideChevronLeft,
       lucideChevronRight,
+      lucideSmartphone,
     }),
   ],
 };

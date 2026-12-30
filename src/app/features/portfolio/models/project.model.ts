@@ -10,6 +10,8 @@ export interface PortfolioProject {
   githubUrl: string;
   /** Set when the mobile version lives in its own repository. */
   mobileGithubUrl?: string;
+  /** Where the Android app can be downloaded. */
+  androidUrl?: string;
   /** Screenshot path. */
   cover: string;
   /** featured: large panels; course and side projects are listed below them. */

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
 import { PortfolioProject } from '../../models/project.model';
 
-/** Live demo and source links of one project. */
+/** Live demo, Android app and source links of one project. */
 @Component({
   selector: 'app-project-links',
   imports: [NgIcon],
@@ -18,6 +18,17 @@ import { PortfolioProject } from '../../models/project.model';
       >
         <ng-icon name="lucideExternalLink" size="0.875rem" />
         Live Demo
+      </a>
+    }
+    @if (project().androidUrl; as url) {
+      <a
+        [href]="url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-11 items-center gap-1.5 text-primary transition-colors hover:text-primary/80"
+      >
+        <ng-icon name="lucideSmartphone" size="0.875rem" />
+        Android app
       </a>
     }
     @if (project().githubUrl) {
